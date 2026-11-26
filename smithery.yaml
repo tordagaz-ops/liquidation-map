@@ -1,0 +1,30 @@
+name: liquidation-map
+description: >-
+  Estimated liquidation clusters for Binance USD-M perpetuals, built from the
+  open interest and price history the exchange still publishes, plus measured
+  positioning (funding, basis, account and taker ratios) in the same server.
+  Every level is an estimate: Binance stopped publishing forced orders, so the
+  server says exactly which numbers are measured and which are modelled.
+version: 0.1.0
+license: MIT
+homepage: https://github.com/tordagaz-ops/liquidation-map
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      MCP_LOCALE:
+        type: string
+        enum: [en, es, ru]
+        default: en
+        description: >-
+          Language of every description, note and summary line. Numbers, symbol
+          names and interval codes are never translated.
+  commandFunction: |-
+    (config) => ({
+      command: "python",
+      args: ["-m", "mcp_liquidation_map"],
+      env: { MCP_LOCALE: config.MCP_LOCALE || "en" }
+    })
