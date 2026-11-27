@@ -1,0 +1,30 @@
+# Render Blueprint for liquidation-map.
+#
+# The public copy of this server runs on MCPize, pay-per-call in USDC:
+#   https://mcpize.com/mcp/liquidation-map
+# This Blueprint is the free fallback: the same tools, no key, no payment, for
+# when the hosted demo has to be reproducible on a plain HTTP host.
+#
+# Render reads this file when you create a Blueprint from the repository
+# (Dashboard -> New -> Blueprint).
+services:
+  - type: web
+    name: liquidation-map
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install .
+    startCommand: python -m mcp_liquidation_map
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: MCP_TRANSPORT
+        value: http
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # The public hostname the MCP endpoint answers on. Render also exports
+      # RENDER_EXTERNAL_HOSTNAME (accepted too), this makes the expected name
+      # explicit -- and survives a rename only if both agree.
+      - key: MCP_PUBLIC_HOST
+        value: liquidation-map.onrender.com

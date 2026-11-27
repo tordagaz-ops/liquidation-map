@@ -17,6 +17,7 @@ from pydantic import Field
 from . import liq
 from .binance import BASE_URL, BinanceFutures, ratio_series
 from .core import HttpClient, UpstreamError
+from .hosting import serve, transport_from_env
 from .i18n import Locale, detect_locale
 
 __all__ = ["SERVER_NAME", "build_server", "main"]
@@ -665,18 +666,8 @@ def build_server(
 
 
 def main() -> None:
-    import os
-
-    transport = (os.environ.get("MCP_TRANSPORT") or "stdio").strip().lower()
-    server = build_server()
-    if transport in ("stdio", ""):
-        server.run("stdio")
-    elif transport == "sse":
-        server.run("sse")
-    elif transport in ("http", "streamable-http", "streamable_http"):
-        server.run("streamable-http")
-    else:
-        server.run("stdio")
+    """Entry point used by ``python -m mcp_liquidation_map`` and the console script."""
+    serve(build_server(), transport_from_env(), name=SERVER_NAME)
 
 
 if __name__ == "__main__":

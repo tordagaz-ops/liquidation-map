@@ -74,6 +74,35 @@ MCP_TRANSPORT=sse python -m mcp_liquidation_map
 
 `MCP_LOCALE` takes `en`, `es` or `ru`. It changes every sentence, description and note; it never changes a number, a symbol name or an interval code.
 
+
+## Deploy to Render (free)
+
+The repository ships a `render.yaml` Blueprint, so the server runs on a public
+HTTPS URL with no API key, no card and no Docker step.
+
+1. Open the Render dashboard and press **New -> Blueprint**
+   (<https://dashboard.render.com/blueprints>).
+2. Connect GitHub and give Render access to this repository.
+3. Select the repository and press **Apply**. Render reads `render.yaml`:
+   build `pip install .`, start `python -m mcp_liquidation_map`, health check `/health`.
+4. When the first build finishes (2-4 minutes), open the URL Render shows:
+   `https://liquidation-map.onrender.com`.
+
+That page is the human view of the server: it lists every tool. The MCP endpoint is
+`https://liquidation-map.onrender.com/mcp` (Streamable HTTP), so a client entry looks like:
+
+```json
+{"mcpServers": {"liquidation-map": {"url": "https://liquidation-map.onrender.com/mcp"}}}
+```
+
+`curl https://liquidation-map.onrender.com/health` answers with the tool count, which is the
+quickest way to prove the deployment is alive.
+
+Free-plan notes: the instance sleeps after 15 minutes without traffic, so the next
+request takes about 50 seconds; 512 MB is enough for this server. If you rename the
+service or attach a domain, also update `MCP_PUBLIC_HOST` in `render.yaml`, or the
+Host check answers `421`.
+
 ## What a call returns
 
 ```json
@@ -277,7 +306,7 @@ The catalogue is checked in CI: every key the code can render exists in all thre
 ## Tests
 
 ```bash
-pytest              # 73 offline tests: arithmetic, tools over a fake exchange, the stdio wire
+pytest              # 114 offline tests: arithmetic, tools over a fake exchange, the stdio wire
 pytest -m live      # 7 tests against Binance itself
 ```
 
