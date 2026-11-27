@@ -307,7 +307,7 @@ El catálogo se comprueba automáticamente: cada clave que el código puede rend
 ## Pruebas
 
 ```bash
-pytest              # 114 pruebas sin red: aritmética, herramientas sobre una bolsa falsa, el cable stdio
+pytest              # 115 pruebas sin red: aritmética, herramientas sobre una bolsa falsa, el cable stdio
 pytest -m live      # 7 pruebas contra Binance de verdad
 ```
 

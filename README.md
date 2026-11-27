@@ -306,7 +306,7 @@ The catalogue is checked in CI: every key the code can render exists in all thre
 ## Tests
 
 ```bash
-pytest              # 114 offline tests: arithmetic, tools over a fake exchange, the stdio wire
+pytest              # 115 offline tests: arithmetic, tools over a fake exchange, the stdio wire
 pytest -m live      # 7 tests against Binance itself
 ```
 
