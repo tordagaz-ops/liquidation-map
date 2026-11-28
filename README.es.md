@@ -313,6 +313,20 @@ pytest -m live      # 7 pruebas contra Binance de verdad
 
 Las capas sin red no necesitan conexión: la bolsa falsa guarda series de interés abierto y de precio construidas a mano, así que un fallo apunta al modelo y no a un nombre de campo que cambió arriba.
 
+## Gratis, y se agradecen las donaciones
+
+Este servidor es gratuito: todas las herramientas se pueden llamar sin pago, sin
+registro y sin clave de API. Si te ahorra tiempo o dinero, puedes enviar una
+donación -- llega directamente al desarrollador, sin plataforma de por medio.
+
+| Red | Activo | Dirección |
+| --- | --- | --- |
+| Base | USDC / ETH | `0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637` |
+| Ethereum | ETH | `0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637` |
+
+Nada en el código depende de las donaciones: sin telemetría, sin comprobación de
+licencia, sin demo que caduque. Todo el código está bajo licencia MIT.
+
 ## Licencia
 
 MIT.

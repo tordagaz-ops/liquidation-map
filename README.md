@@ -312,6 +312,20 @@ pytest -m live      # 7 tests against Binance itself
 
 The offline layers need no network: the fake exchange holds hand-built open-interest and price series, so a failure points at the model rather than at a field name changing upstream.
 
+## Free, and donations welcome
+
+This server is free: every tool can be called without payment, registration or
+an API key. If it saves you time or money, you can send a donation -- it goes
+straight to the developer, with no platform in between.
+
+| Network | Asset | Address |
+| --- | --- | --- |
+| Base | USDC / ETH | `0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637` |
+| Ethereum | ETH | `0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637` |
+
+Nothing in the code is gated on donations: no telemetry, no licence check, no
+expiring demo. The whole source is MIT-licensed.
+
 ## Licence
 
 MIT.

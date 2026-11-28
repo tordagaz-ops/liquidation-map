@@ -13,21 +13,5 @@ startCommand:
   args:
   - -m
   - mcp_liquidation_map
-pricing:
-  protocol: x402
-  network: base
-  recipient: '0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637'
-  asset: usdc
-  tools:
-  - name: liquidation_map
-    price: '0.03'
-    description: Where the positions opened in this window would be liquidated.
-  - name: positioning
-    price: '0.02'
-    description: 'Who is crowded: ratios, taker flow, funding and basis, measured.'
-  - name: open_interest_history
-    price: '0.01'
-    description: The open-interest series, with each change attributed to a side.
-  - name: list_symbols
-    price: '0.01'
-    description: Search the tradable perpetuals before mapping one of them.
+# Free to use, no payment required. Donations (USDC or ETH on Base):
+# 0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637
