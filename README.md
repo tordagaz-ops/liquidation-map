@@ -1,5 +1,7 @@
 # liquidation-map
 
+[![liquidation-map MCP server](https://glama.ai/mcp/servers/@tordagaz-ops/liquidation-map/badge)](https://glama.ai/mcp/servers/@tordagaz-ops/liquidation-map)
+
 Estimated liquidation clusters for Binance USD-M perpetuals, and the measured positioning behind them — in one server, without an API key.
 
 **Documentation:** [English](README.md) · [Español](README.es.md) · [Русский](README.ru.md)
